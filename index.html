@@ -1,14 +1,3 @@
-<!-- TEST BLOCK - DO NOT DELETE -->
-<div style="background:white; padding:20px; text-align:center;">
-  <h2>IMAGE TEST</h2>
-  <img src="images/p1.jpg" style="width:250px; border:3px solid red;">
-
-  <h2>SONG TEST</h2>
-  <audio controls>
-    <source src="songs/perfect.mp3" type="audio/mpeg">
-  </audio>
-</div>
-<!-- TEST BLOCK END -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -23,6 +12,7 @@ body{
     overflow-x:hidden;
     text-align:center;
 }
+
 .section{
     min-height:100vh;
     display:flex;
@@ -30,10 +20,14 @@ body{
     justify-content:center;
     align-items:center;
     padding:40px;
+    position:relative;
+    z-index:1;
 }
+
 h1{color:#ff4f91;}
 h2{color:#ff6fa5;}
 p{font-size:18px;color:#444;max-width:700px;}
+
 button{
     padding:12px 25px;
     border:none;
@@ -47,6 +41,16 @@ button{
 }
 button:hover{transform:scale(1.05);}
 
+/* FORCE VISIBILITY FIX */
+img, audio{
+    display:block !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    z-index:5 !important;
+    position:relative !important;
+}
+
+/* Photos */
 img{
     max-width:280px;
     border-radius:20px;
@@ -54,22 +58,26 @@ img{
     box-shadow:0 5px 20px rgba(0,0,0,0.2);
 }
 
+/* Hearts */
 .heart{
     position:fixed;
     top:-10px;
     font-size:20px;
     animation:fall linear infinite;
+    z-index:0;
 }
 @keyframes fall{
     0%{transform:translateY(0);opacity:1;}
     100%{transform:translateY(100vh);opacity:0;}
 }
 
+/* Ring */
 .ring{
     width:150px;height:150px;
     border:10px solid gold;
     border-radius:50%;
     animation:pulse 1.5s infinite;
+    margin:20px;
 }
 @keyframes pulse{
     0%{transform:scale(1);}
@@ -112,6 +120,7 @@ My whole life begins and ends with you ❤️
 <!-- ❤️ Photos -->
 <div class="section">
 <h2>Our Memories 📸</h2>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;">
 <img src="images/p1.jpg">
 <img src="images/p2.jpg">
 <img src="images/p3.jpg">
@@ -124,6 +133,7 @@ My whole life begins and ends with you ❤️
 <img src="images/p10.jpg">
 <img src="images/p11.jpg">
 <img src="images/p12.jpg">
+</div>
 <button onclick="scrollNext()">Next</button>
 </div>
 
